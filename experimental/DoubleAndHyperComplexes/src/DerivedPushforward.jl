@@ -1917,8 +1917,8 @@ function optimal_k(ctx::NewToricCtx, i::Int, alpha::FinGenAbGroupElem)
     alpha_int = Int.(alpha_vec)
     phi = map_from_torusinvariant_weil_divisor_group_to_class_group(X)
     A = transpose(matrix(phi))
-    @show typeof(A)
-    @show length(Sigma_i)
+    #@show typeof(A)
+    #@show length(Sigma_i)
     Sigma_chunks = Vector{Int}[]
     nworkers = 6
     p, q = divrem(length(Sigma_i), nworkers)
@@ -1928,7 +1928,7 @@ function optimal_k(ctx::NewToricCtx, i::Int, alpha::FinGenAbGroupElem)
     push!(Sigma_chunks, Sigma_i[(nworkers-1)*p+1:end])
     AA = map_entries(Int, A).entries
     helper(x) = optimal_k_helper(AA, alpha_int, x)
-    @show length.(Sigma_chunks)
+    #@show length.(Sigma_chunks)
     ks = pmap(helper, Sigma_chunks)
     return maximum(ks)
 
