@@ -192,7 +192,7 @@ end
 ### helper functions for filling the `ResultantCtx`
 function _parent_for_resultant(support_sets::Vector{T}) where {T}
   # create a polynomial ring for the generic coefficients of the support matrices
-  R, a = polynomial_ring(ZZ, vcat([[Symbol("a_$(k)_$(i)") for i in 1:nrows(A)] for (k, A) in enumerate(support_sets)]...))
+  R, a = polynomial_ring(QQ, vcat([[Symbol("a_$(k)_$(i)") for i in 1:nrows(A)] for (k, A) in enumerate(support_sets)]...))
   return R
 end
 
