@@ -334,7 +334,7 @@ julia> is_standard_graded(S)
 false
 ```
 """
-function is_standard_graded(R::MPolyDecRing)
+@attr Bool function is_standard_graded(R::MPolyDecRing)
   is_z_graded(R) || return false
   A = grading_group(R)
   W = R.d
